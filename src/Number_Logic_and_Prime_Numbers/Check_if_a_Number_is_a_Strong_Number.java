@@ -21,7 +21,7 @@ public class Check_if_a_Number_is_a_Strong_Number {
         int ans = 0;
         int t = n;
 
-        String Answer = "";
+        String Result = "";
 
         while(t > 0){
 
@@ -33,9 +33,9 @@ public class Check_if_a_Number_is_a_Strong_Number {
 
         }
 
-        if(ans == n) Answer = "Yes";
-        else Answer = "No";
+        if(ans == n) Result = "Yes";
+        else Result = "No";
 
-        return Answer;
+        return Result;
     }
 }
