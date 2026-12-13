@@ -28,7 +28,7 @@ public class Sum_of_Digits_in_a_Given_Number {
                 t /= 10;
             }
 
-            num = sum; //
+            num = sum;
         }
 
         return num;
