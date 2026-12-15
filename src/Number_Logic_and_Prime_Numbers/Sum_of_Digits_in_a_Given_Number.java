@@ -19,6 +19,7 @@ public class Sum_of_Digits_in_a_Given_Number {
     public int addDigits(int num) {
 
         while (((int) Math.log10(Math.abs(num)) + 1) > 1) {
+
             int sum = 0;
             int t = num;
 
