@@ -20,24 +20,21 @@ Explanation: The binary representation of 15 is 1111, which has 4 set bits.*/
 
 public class Count_the_Number_of_Set_Bits {
 
-    class Solution {
+    public int countSetBits(int n) {
 
-        public int countSetBits(int n) {
+        String binary = Integer.toBinaryString(n);
 
-            String binary = Integer.toBinaryString(n);
+        int count = 0;
 
-            int count = 0;
+        for (int i = 0; i < binary.length(); i++) {
 
-            for (int i = 0; i < binary.length(); i++) {
+            if (binary.charAt(i) == '1') {
 
-                if (binary.charAt(i) == '1') {
-
-                    count++;
-                }
+                count++;
             }
-
-            return count;
         }
+
+        return count;
     }
 }
 /*

@@ -34,19 +34,18 @@ public class Single_Number_1 {
      */
 
 
-    class Solution {
-        public int singleNumber(int[] nums) {
 
-            int ans = 0 ;
+    public int singleNumber(int[] nums) {
 
-            for( int num : nums ){
+        int ans = 0 ;
 
-                ans  ^= num ;
-            }
+        for( int num : nums ){
 
-            return ans ;
-
+            ans  ^= num ;
         }
+
+        return ans ;
+
     }
 }
 
