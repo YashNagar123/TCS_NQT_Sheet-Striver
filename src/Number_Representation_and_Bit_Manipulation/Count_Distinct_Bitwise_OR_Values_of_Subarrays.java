@@ -32,16 +32,40 @@ So, the answer is 1.*/
 public class Count_Distinct_Bitwise_OR_Values_of_Subarrays {
 
     /*
-     * Logic:
-     * - Track distinct ORs of subarrays ending at the current index (`curr`) using the previous index's set (`prev`).
-     * - Bitwise OR only turns 0s into 1s (monotonically increasing), so a 32-bit int can produce at most 32 distinct ORs ending at any index -> O(32 * n) time.
+     * ============================================================================
+     * PROBLEM: Bitwise ORs of Subarrays (Distinct OR Values)
+     * ============================================================================
      *
-     * Dry Run (arr = [1, 2, 4]):
-     * - num = 1: curr = {1} -> ans = {1}, prev = {1}
-     * - num = 2: curr = {2, 1|2=3} = {2, 3} -> ans = {1, 2, 3}, prev = {2, 3}
-     * - num = 4: curr = {4, 2|4=6, 3|4=7} = {4, 6, 7} -> ans = {1, 2, 3, 4, 6, 7}, prev = {4, 6, 7}
-     * - Returns ans.size() = 6
+     * 1. CORE LOGIC (Rolling HashSet):
+     *    - Brute force O(n^2) TLE dega, isliye hum har index par khatam hone wale
+     *      subarrays ke distinct OR values ko track karte hain.
+     *    - Current element `num` par khatam hone wale subarrays sirf 2 tarah ke honge:
+     *        (a) Akele [num] -> `curr.add(num)`
+     *        (b) Pichle index ke sabhi subarrays (`prev`) mein `num` ko jod kar
+     *            -> `curr.add(val | num)`
+     *    - Har step ke `curr` values ko global `ans` set mein daalte jao, aur
+     *      next iteration ke liye `prev = curr` update kar do.
+     *
+     * 2. YE FAST KYUN HAI? — O(32 * n) ~ O(n) Time Complexity:
+     *    - Bitwise OR (`|`) sirf `0` bit ko `1` banata hai, kabhi `1` ko `0` nahi karta.
+     *    - Subarray badhane par set bits sirf badh sakte hain, ghat nahi sakte.
+     *    - Ek 32-bit `int` mein max 32 bits hote hain, isliye kisi bhi index par
+     *      `prev` set ka size kabhi bhi 32 se zyada nahi ho sakta.
+     *
+     * 3. DRY RUN (arr = [1, 2, 4]):
+     *    - Index 0 (num = 1):
+     *        curr = {1}
+     *        ans  = {1}                  | prev = {1}
+     *    - Index 1 (num = 2):
+     *        curr = {2, (1|2)=3} = {2, 3}
+     *        ans  = {1, 2, 3}            | prev = {2, 3}
+     *    - Index 2 (num = 4):
+     *        curr = {4, (2|4)=6, (3|4)=7} = {4, 6, 7}
+     *        ans  = {1, 2, 3, 4, 6, 7}   | prev = {4, 6, 7}
+     *    - Final Output: ans.size() = 6
+     * ============================================================================
      */
+
 
 
     public int subarrayBitwiseORs(int[] arr) {
