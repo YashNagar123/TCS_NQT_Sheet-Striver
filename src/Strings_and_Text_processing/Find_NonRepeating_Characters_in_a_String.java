@@ -49,8 +49,33 @@ public class Find_NonRepeating_Characters_in_a_String {
                 }
 
                 ans.append(c);
+
+                /*We ac use this also (inplace of using StringBuilder , we can simply have String ans = "";)
+                but it will Increase the Time Complexity
+
+                if (map.get(c) == 1) {
+
+                    if (ans.length() > 0) {
+
+                        ans = ans + ",";
+                    }
+
+                    ans = ans + c;
+                }
+                */
             }
         }
+
+        /*
+         * Why StringBuilder is preferred over `ans = ans + ...`:
+         *
+         * 1. Immutability overhead: In Java, `String` objects are immutable. Every `+` operation
+         *    allocates a brand-new `String` object and copies all previous characters into it.
+         * 2. Time complexity: Repeated concatenation inside a loop degrades performance to O(n²),
+         *    which can cause Time Limit Exceeded (TLE) on large inputs.
+         * 3. Efficiency: `StringBuilder` mutates an internal resizable char buffer in place,
+         *    keeping appends amortized O(1) and overall time complexity O(n).
+         */
 
         /*
          * Comma-Separated Formatting Logic:
