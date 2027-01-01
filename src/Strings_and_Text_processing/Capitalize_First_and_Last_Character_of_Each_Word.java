@@ -1,5 +1,26 @@
 package Strings_and_Text_processing;
 
+/*You are given a string s consisting of one or more words separated by single spaces.
+Your task is to capitalize the first and last character of each word in the string.
+
+If a word contains only one character, capitalize that character.
+
+Return the transformed string after applying the operation to all words.
+
+Example 1:
+Input: s = "take u forward is awesome"
+
+Output: "TakE U ForwarD IS AwesomE"
+
+Explanation: Each word's first and last characters are capitalized.
+
+Example 2:
+Input: s = "Take u Forward is Awesome"
+
+Output: "TakE U ForwarD IS AwesomE"
+
+Explanation: Already capitalized characters remain, others are capitalized.*/
+
 public class Capitalize_First_and_Last_Character_of_Each_Word {
 
     public String capitalizeFirstLast(String s) {
